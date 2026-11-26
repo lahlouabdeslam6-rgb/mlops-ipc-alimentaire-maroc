@@ -1,0 +1,55 @@
+name: controle-projet-ipc
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DVC_NO_ANALYTICS: "true"
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Récupérer le fichier HCP épinglé
+        run: python src/fetch_data.py
+      - name: Rejouer le pipeline DVC
+        run: dvc repro
+      - name: Contrôler la règle de promotion
+        run: |
+          python src/quality.py
+          if python src/quality.py --max-mae 0; then
+            echo "Le seuil volontairement impossible aurait dû bloquer la promotion."
+            exit 1
+          fi
+      - name: Tester le service HTTP
+        run: |
+          python -m uvicorn api:app --app-dir src --host 127.0.0.1 --port 8765 > api.log 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 --max-time 2 http://127.0.0.1:8765/health
+          python src/smoke_api.py --output reports/api_validation.json
+      - name: Conserver les résultats
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: preuves-ipc
+          path: |
+            MODEL_CARD.md
+            reports/*.json
+            reports/*.png
+            reports/*.html
+            api.log

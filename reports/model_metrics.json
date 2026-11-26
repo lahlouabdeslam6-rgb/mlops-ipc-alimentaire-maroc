@@ -1,0 +1,100 @@
+{
+  "modele": "derniere_valeur",
+  "challenger_selectionne_sur_validation": "flaml",
+  "sha256_challenger": "89e10057a950e3bf48e06d3c9ae122c9fd555deae6e3c28aba0eb292dfb05524",
+  "regle_selection": "MAE minimale sur validation, priorité à la référence en cas d'égalité",
+  "regle_service": "Retour à la dernière valeur si le challenger dégrade la MAE sur le test.",
+  "partitions": {
+    "train": {
+      "lignes": 1278,
+      "debut": "2018-02",
+      "fin": "2023-12"
+    },
+    "validation": {
+      "lignes": 216,
+      "debut": "2024-01",
+      "fin": "2024-12"
+    },
+    "test": {
+      "lignes": 360,
+      "debut": "2025-01",
+      "fin": "2026-08"
+    }
+  },
+  "candidats": {
+    "derniere_valeur": {
+      "validation": {
+        "mae": 1.4337962962962953,
+        "rmse": 1.8187933525442794
+      },
+      "test": {
+        "mae": 1.6802777777777773,
+        "rmse": 2.08305998206698
+      },
+      "parametres": {}
+    },
+    "ridge": {
+      "validation": {
+        "mae": 1.7177997201616415,
+        "rmse": 2.1546146148138066
+      },
+      "test": {
+        "mae": 1.606076040479551,
+        "rmse": 2.0424058072666194
+      },
+      "parametres": {
+        "alpha": 10.0
+      }
+    },
+    "flaml": {
+      "validation": {
+        "mae": 1.3661383137118397,
+        "rmse": 1.7408423060578841
+      },
+      "test": {
+        "mae": 1.8198403115555863,
+        "rmse": 2.244261744371665
+      },
+      "parametres": {
+        "famille": "extra_tree",
+        "configuration": {
+          "n_estimators": 8,
+          "max_features": 0.5119747787607684,
+          "max_leaves": 6
+        }
+      }
+    }
+  },
+  "test_mae_par_ville": {
+    "Agadir": 1.415,
+    "Al Hoceima": 2.345,
+    "Béni Mellal": 2.43,
+    "Casablanca": 1.27,
+    "Dakhla": 1.32,
+    "Errachidia": 1.86,
+    "Fès": 1.39,
+    "Guelmim": 2.21,
+    "Kénitra": 1.38,
+    "Laâyoune": 1.865,
+    "Marrakech": 1.41,
+    "Meknès": 1.405,
+    "Oujda": 1.29,
+    "Rabat": 1.18,
+    "Safi": 2.175,
+    "Settat": 1.785,
+    "Tanger": 1.98,
+    "Tétouan": 1.535
+  },
+  "variables": [
+    "ipc_m1",
+    "delta_m1",
+    "delta_m3",
+    "delta_m6",
+    "delta_m12",
+    "niveau_moyen_3",
+    "mois_sin",
+    "mois_cos"
+  ],
+  "sha256_csv": "1ee423be385ee59be0a4c114d8b60a157c032fe49a89f47c8f7e37614557ff3e",
+  "sha256_modele": "d09311a8c8f101e7aa9706406b9be836e104810cff2e03188cab5bddffa3232b"
+}

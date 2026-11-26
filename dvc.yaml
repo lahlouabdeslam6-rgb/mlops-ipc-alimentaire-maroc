@@ -20,3 +20,50 @@ stages:
     metrics:
       - reports/baselines.json:
           cache: false
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - data/processed/ipc_alimentaire.csv
+      - src/forecast.py
+      - src/train.py
+      - requirements.txt
+    params:
+      - model
+    outs:
+      - models/champion.joblib
+      - models/challenger.joblib
+      - reports/model_predictions.csv
+    metrics:
+      - reports/model_metrics.json:
+          cache: false
+
+  explain:
+    cmd: python src/explain.py
+    deps:
+      - models/challenger.joblib
+      - reports/model_metrics.json
+      - data/processed/ipc_alimentaire.csv
+      - src/explain.py
+      - src/forecast.py
+    outs:
+      - reports/shap_global.png
+      - reports/shap_casablanca.png
+      - reports/lime_casablanca.png
+      - reports/lime_casablanca.html
+    metrics:
+      - reports/xai.json:
+          cache: false
+
+  document:
+    cmd: python src/summarize.py
+    deps:
+      - src/summarize.py
+      - src/forecast.py
+      - reports/model_metrics.json
+      - reports/model_predictions.csv
+      - reports/xai.json
+    outs:
+      - MODEL_CARD.md:
+          cache: false
+      - reports/casablanca_test.png

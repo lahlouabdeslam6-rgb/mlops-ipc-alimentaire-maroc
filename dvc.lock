@@ -40,3 +40,126 @@ stages:
       hash: md5
       md5: a5592a7d0fd1138140c5f8bf2e88c5cf
       size: 905
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/ipc_alimentaire.csv
+      hash: md5
+      md5: 0e27d41724efd18e550395bdeb7752ff
+      size: 52616
+    - path: requirements.txt
+      hash: md5
+      md5: 2e40f5bcaeb96818045b9f248eafb4c8
+      size: 225
+    - path: src/forecast.py
+      hash: md5
+      md5: 3573ec5c9a1c98d919276e9c5c428a9b
+      size: 2227
+    - path: src/train.py
+      hash: md5
+      md5: dddb173b5477529abc4fc7641f02d05d
+      size: 4674
+    params:
+      params.yaml:
+        model:
+          train_end: 2023-12
+          validation_end: 2024-12
+          seed: 42
+          automl_trials: 18
+          estimators:
+          - rf
+          - extra_tree
+          ridge_alpha: 10.0
+    outs:
+    - path: models/challenger.joblib
+      hash: md5
+      md5: 2874a6153bef8760c3fc9fca277da387
+      size: 3670
+    - path: models/champion.joblib
+      hash: md5
+      md5: 7d026fefa86f2b4493ee121b7dce9014
+      size: 466
+    - path: reports/model_metrics.json
+      hash: md5
+      md5: 4135f74dc2e15f834fc9fbcbaa49895c
+      size: 2381
+    - path: reports/model_predictions.csv
+      hash: md5
+      md5: 3aef8f288d2f0a4851cc13a69accffc9
+      size: 23752
+  explain:
+    cmd: python src/explain.py
+    deps:
+    - path: data/processed/ipc_alimentaire.csv
+      hash: md5
+      md5: 0e27d41724efd18e550395bdeb7752ff
+      size: 52616
+    - path: models/challenger.joblib
+      hash: md5
+      md5: 2874a6153bef8760c3fc9fca277da387
+      size: 3670
+    - path: reports/model_metrics.json
+      hash: md5
+      md5: 4135f74dc2e15f834fc9fbcbaa49895c
+      size: 2381
+    - path: src/explain.py
+      hash: md5
+      md5: 7aa4230b9a4e509223d3c224d92bc402
+      size: 3327
+    - path: src/forecast.py
+      hash: md5
+      md5: 3573ec5c9a1c98d919276e9c5c428a9b
+      size: 2227
+    outs:
+    - path: reports/lime_casablanca.html
+      hash: md5
+      md5: 44e713560221a7b8ab0fa4b287994b72
+      size: 1269228
+    - path: reports/lime_casablanca.png
+      hash: md5
+      md5: db3b336c2403df3206cb10b7e937cc05
+      size: 31176
+    - path: reports/shap_casablanca.png
+      hash: md5
+      md5: a6734104c73f93f4669ed943b2184580
+      size: 57436
+    - path: reports/shap_global.png
+      hash: md5
+      md5: 8e90f4f23a60fc5c2aa6ba3e506f9f0d
+      size: 38919
+    - path: reports/xai.json
+      hash: md5
+      md5: de0532da0b9a59be025306d43f545a72
+      size: 3612
+  document:
+    cmd: python src/summarize.py
+    deps:
+    - path: reports/model_metrics.json
+      hash: md5
+      md5: 4135f74dc2e15f834fc9fbcbaa49895c
+      size: 2381
+    - path: reports/model_predictions.csv
+      hash: md5
+      md5: 3aef8f288d2f0a4851cc13a69accffc9
+      size: 23752
+    - path: reports/xai.json
+      hash: md5
+      md5: de0532da0b9a59be025306d43f545a72
+      size: 3612
+    - path: src/forecast.py
+      hash: md5
+      md5: 3573ec5c9a1c98d919276e9c5c428a9b
+      size: 2227
+    - path: src/summarize.py
+      hash: md5
+      md5: 31c2e0e27a725e2da10f576241f65c03
+      size: 3986
+    outs:
+    - path: MODEL_CARD.md
+      hash: md5
+      md5: b5f696da15b5106ee37b4bcc1385ecc5
+      size: 2457
+    - path: reports/casablanca_test.png
+      hash: md5
+      md5: d52494d0de5a58525abc4be1adeb55f4
+      size: 132558

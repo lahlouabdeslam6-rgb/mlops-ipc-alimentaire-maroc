@@ -1,1 +1,7 @@
 /baseline_predictions.csv
+/model_predictions.csv
+/shap_global.png
+/shap_casablanca.png
+/lime_casablanca.png
+/lime_casablanca.html
+/casablanca_test.png

@@ -1,0 +1,10 @@
+model:
+  train_end: "2023-12"
+  validation_end: "2024-12"
+  seed: 42
+  automl_trials: 18
+  estimators: [rf, extra_tree]
+  ridge_alpha: 10.0
+quality:
+  max_validation_mae_ratio: 1.0
+  max_validation_mae: 2.0
