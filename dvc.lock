@@ -49,8 +49,8 @@ stages:
       size: 52616
     - path: requirements.txt
       hash: md5
-      md5: 2e40f5bcaeb96818045b9f248eafb4c8
-      size: 225
+      md5: cd9a4e1ec5ac5da42d053bc1ab8203f0
+      size: 233
     - path: src/forecast.py
       hash: md5
       md5: 3573ec5c9a1c98d919276e9c5c428a9b

@@ -38,6 +38,16 @@ python -m uvicorn api:app --app-dir src --host 127.0.0.1 --port 8765
 
 Depuis un autre terminal, poursuivre avec `python src/smoke_api.py`. Swagger est disponible sur [127.0.0.1:8765/docs](http://127.0.0.1:8765/docs). Route `POST /predict`, exemple `{"ville":"Casablanca","mois_cible":"2026-08"}`. La réponse indique l'indice prévu, le mois de référence et le modèle servi. Avec le fichier figé actuel, le dernier mois prévisible est septembre 2026.
 
+## Voir le pipeline et les expériences
+
+```powershell
+dvc dag
+dvc status
+python -m mlflow server --backend-store-uri sqlite:///.mlflow/tracking.db --host 127.0.0.1 --port 5005
+```
+
+Ouvrir [MLflow sur le port 5005](http://127.0.0.1:5005), puis l’expérience **IPC alimentaire Maroc** dans **Model training**. Les métriques de validation et de test figurent dans les runs. Le registre **ipc-alimentaire** affiche la version associée à l’alias `production`.
+
 ## Outils du cours
 
 | Étape | Outil | Vérification |
