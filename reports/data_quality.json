@@ -1,0 +1,9 @@
+{
+  "division": "01 - Produits alimentaires et boissons non alcoolisées",
+  "base": 2017,
+  "villes": 18,
+  "mois_par_ville": 116,
+  "observations": 2088,
+  "premier_mois": "2017-01-01",
+  "dernier_mois": "2026-08-01"
+}

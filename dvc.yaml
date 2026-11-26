@@ -1,0 +1,22 @@
+stages:
+  prepare:
+    cmd: python src/prepare_data.py
+    deps:
+      - data/raw/I_I4166_data.xlsx
+      - src/prepare_data.py
+    outs:
+      - data/processed/ipc_alimentaire.csv
+    metrics:
+      - reports/data_quality.json:
+          cache: false
+
+  baselines:
+    cmd: python src/evaluate_baselines.py
+    deps:
+      - data/processed/ipc_alimentaire.csv
+      - src/evaluate_baselines.py
+    outs:
+      - reports/baseline_predictions.csv
+    metrics:
+      - reports/baselines.json:
+          cache: false

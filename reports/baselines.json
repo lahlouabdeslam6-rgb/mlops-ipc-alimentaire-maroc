@@ -1,0 +1,32 @@
+{
+  "validation": {
+    "derniere_valeur": {
+      "observations": 216,
+      "mae": 1.4337962962962956,
+      "rmse": 1.8187933525442794,
+      "biais_prediction_moins_reel": -0.14953703703703716
+    },
+    "meme_mois_annee_precedente": {
+      "observations": 216,
+      "mae": 2.4847222222222225,
+      "rmse": 3.337698530646752,
+      "biais_prediction_moins_reel": -1.2606481481481482
+    }
+  },
+  "test": {
+    "derniere_valeur": {
+      "observations": 360,
+      "mae": 1.6802777777777773,
+      "rmse": 2.08305998206698,
+      "biais_prediction_moins_reel": 0.1941666666666667
+    },
+    "meme_mois_annee_precedente": {
+      "observations": 360,
+      "mae": 2.7936111111111113,
+      "rmse": 3.60408333236992,
+      "biais_prediction_moins_reel": 0.6352777777777774
+    }
+  },
+  "reference_retenue_sur_validation": "derniere_valeur",
+  "unite": "points d'IPC"
+}

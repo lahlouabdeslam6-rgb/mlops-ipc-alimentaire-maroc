@@ -1,0 +1,42 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare_data.py
+    deps:
+    - path: data/raw/I_I4166_data.xlsx
+      hash: md5
+      md5: d2f9b7830826b28c284b175a851380da
+      size: 1129742
+    - path: src/prepare_data.py
+      hash: md5
+      md5: 4f03bf321d34fe89cf70ba58c6118023
+      size: 4438
+    outs:
+    - path: data/processed/ipc_alimentaire.csv
+      hash: md5
+      md5: 0e27d41724efd18e550395bdeb7752ff
+      size: 52616
+    - path: reports/data_quality.json
+      hash: md5
+      md5: 697470562ddae1432c9a76ea503e28e9
+      size: 230
+  baselines:
+    cmd: python src/evaluate_baselines.py
+    deps:
+    - path: data/processed/ipc_alimentaire.csv
+      hash: md5
+      md5: 0e27d41724efd18e550395bdeb7752ff
+      size: 52616
+    - path: src/evaluate_baselines.py
+      hash: md5
+      md5: 3b2ec9327d45a236ef21971b271d4f0b
+      size: 3821
+    outs:
+    - path: reports/baseline_predictions.csv
+      hash: md5
+      md5: 5adc8103bce267e710c9c505e7b0648f
+      size: 25759
+    - path: reports/baselines.json
+      hash: md5
+      md5: a5592a7d0fd1138140c5f8bf2e88c5cf
+      size: 905
