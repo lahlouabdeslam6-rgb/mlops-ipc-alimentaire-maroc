@@ -7,3 +7,6 @@ __pycache__/
 mlartifacts/
 mlruns/
 .runtime/
+/reports/api_validation.json
+/reports/mlflow_release.json
+/reports/prefect_validation.json

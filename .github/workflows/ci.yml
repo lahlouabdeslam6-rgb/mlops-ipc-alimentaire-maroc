@@ -35,7 +35,12 @@ jobs:
             echo "Le seuil volontairement impossible aurait dû bloquer la promotion."
             exit 1
           fi
-      - name: Tester le service HTTP
+      - name: Enregistrer le modèle validé dans MLflow
+        run: python src/register.py
+      - name: Tester le service HTTP avec l’alias de production
+        env:
+          MLFLOW_TRACKING_URI: sqlite:///.mlflow/tracking.db
+          IPC_MODEL_URI: models:/ipc-alimentaire@production
         run: |
           python -m uvicorn api:app --app-dir src --host 127.0.0.1 --port 8765 > api.log 2>&1 &
           api_pid=$!
